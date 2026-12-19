@@ -1,0 +1,43 @@
+
+  <!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emote Trigger</title>
+</head>
+<body>
+    <h2>Emote Trigger</h2>
+    <form id="emoteForm">
+        <input type="text" id="uid" placeholder="UID" required><br><br>
+        <input type="text" id="team_code" placeholder="Team Code" required><br><br>
+        <input type="text" id="emote_id" placeholder="Emote ID" required><br><br>
+        <button type="submit">Trigger Emote</button>
+    </form>
+    <p id="status"></p>
+
+    <script>
+        document.getElementById('emoteForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const uid = document.getElementById('uid').value;
+            const team_code = document.getElementById('team_code').value;
+            const emote_id = document.getElementById('emote_id').value;
+
+            try {
+                const response = await fetch('/trigger', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ uid, team_code, emote_id })
+                });
+
+                const result = await response.json();
+                document.getElementById('status').textContent = result.message;
+            } catch (error) {
+                document.getElementById('status').textContent = 'त्रुटि: ' + error.message;
+            }
+        });
+    </script>
+</body>
+</html>
